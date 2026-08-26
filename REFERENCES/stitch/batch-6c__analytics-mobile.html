@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>التحليلات والتقارير - حاجزلي</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d9e3f7",
+                    "secondary": "#546162",
+                    "on-primary-fixed": "#001f24",
+                    "error-container": "#ffdad6",
+                    "outline": "#6e797b",
+                    "tertiary-fixed": "#e1e3e4",
+                    "tertiary-container": "#717374",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "surface-container": "#e6eeff",
+                    "primary-container": "#0a7e8c",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-high": "#dee9fd",
+                    "primary-fixed-dim": "#7ad4e3",
+                    "on-surface-variant": "#3e494b",
+                    "on-background": "#121c2a",
+                    "secondary-container": "#d7e5e6",
+                    "on-tertiary-container": "#f8f9fa",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-secondary-container": "#5a6768",
+                    "on-surface": "#121c2a",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#eff3ff",
+                    "on-secondary-fixed-variant": "#3c494a",
+                    "inverse-primary": "#7ad4e3",
+                    "primary-fixed": "#99f0ff",
+                    "background": "#f9f9ff",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bdc8cb",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#d9e3f7",
+                    "surface": "#f9f9ff",
+                    "surface-dim": "#d0daef",
+                    "tertiary": "#585a5b",
+                    "secondary-fixed-dim": "#bbc9ca",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#004f58",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d7e5e6",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed": "#111e1f",
+                    "inverse-surface": "#273140",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "primary": "#00636f",
+                    "surface-tint": "#006874",
+                    "on-primary-container": "#ecfcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "unit": "4px",
+                    "margin": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Tajawal"
+                    ],
+                    "label-sm": [
+                            "Tajawal"
+                    ],
+                    "label-md": [
+                            "Tajawal"
+                    ],
+                    "headline-md": [
+                            "Cairo"
+                    ],
+                    "headline-lg": [
+                            "Cairo"
+                    ],
+                    "display-lg": [
+                            "Cairo"
+                    ],
+                    "body-md": [
+                            "Tajawal"
+                    ],
+                    "headline-lg-mobile": [
+                            "Cairo"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "60px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-surface-dim shadow-sm flex items-center justify-between px-margin py-sm">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed-dim">حاجزلي</h1>
+<button class="hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-1 rounded-full">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small circular avatar placeholder image showing a professional doctor or clinic staff member, maintaining a clean, modern aesthetic with soft lighting, suitable for a healthcare app header." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbgtinWemR9xJtPzR_bN2pFmfiZIY8iUhgToGof9p6lZWnV2RsDnnjVOkXPX2dnlgRx85eHLn_KdEkT1p98jZBoUsqwCiJ98I19oUtVJkQPbOfM2Sj0mFCh09DFYsRTZemBLLwEZ63uWgux5l2T0xsHKHHNHaoEzkphLpHnK0TAElnuLQokQn6hW688rD4kOPXyh94saF1nfiYUHy_e02GaorR6F4ISK9HfUKvvj2lKQwm89M9-PsN"/>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md mx-auto px-4 pt-lg pb-xl space-y-lg">
+<!-- Page Title -->
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">التحليلات والتقارير</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">نظرة عامة على أداء العيادة لشهر أكتوبر</p>
+</div>
+<!-- Summary Cards Bento Grid -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Revenue Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30 flex items-center justify-between hover:shadow-md transition-shadow">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">إيرادات الشهر</p>
+<p class="font-headline-md text-headline-md text-on-surface">٢٤,٥٠٠ <span class="text-body-md font-body-md text-tertiary">ريال</span></p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<!-- New Patients -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="bg-surface-container w-10 h-10 rounded-full flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface">٤٢</p>
+<p class="font-label-md text-label-md text-on-surface-variant">المرضى الجدد</p>
+</div>
+</div>
+<!-- Completed Appointments -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="bg-surface-container w-10 h-10 rounded-full flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">event_available</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface">١٢٨</p>
+<p class="font-label-md text-label-md text-on-surface-variant">المواعيد المكتملة</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="space-y-lg">
+<!-- Line Chart: Weekly Performance -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">trending_up</span> الأداء الأسبوعي
+                </h3>
+<!-- CSS Line Chart Approximation -->
+<div class="h-40 w-full flex items-end justify-between gap-1 pt-4 pb-2 border-b border-outline-variant/20 relative">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-2 opacity-50">
+<div class="border-t border-dashed border-outline-variant w-full h-0"></div>
+<div class="border-t border-dashed border-outline-variant w-full h-0"></div>
+<div class="border-t border-dashed border-outline-variant w-full h-0"></div>
+</div>
+<!-- Bars (using bars instead of line for simpler HTML/CSS mobile visualization) -->
+<div class="w-full bg-primary-container/20 rounded-t-sm h-1/3 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">١٢</div></div>
+<div class="w-full bg-primary-container/40 rounded-t-sm h-1/2 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">١٨</div></div>
+<div class="w-full bg-primary-container/60 rounded-t-sm h-3/4 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">٢٥</div></div>
+<div class="w-full bg-primary-container/30 rounded-t-sm h-2/5 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">١٥</div></div>
+<div class="w-full bg-primary-container/80 rounded-t-sm h-full relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">٣٢</div></div>
+<div class="w-full bg-primary-container/50 rounded-t-sm h-2/3 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">٢٢</div></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-1/4 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface text-xs rounded px-1">٨</div></div>
+</div>
+<div class="flex justify-between w-full mt-2 font-label-sm text-label-sm text-outline">
+<span>أ</span><span>ا</span><span>ث</span><span>أ</span><span>خ</span><span>ج</span><span>س</span>
+</div>
+</div>
+<!-- Pie Chart: Case Distribution -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30 flex items-center gap-md">
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-4">توزيع الحالات</h3>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div> تنظيف (٤٥٪)
+                         </li>
+<li class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div> تقويم (٣٠٪)
+                         </li>
+<li class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface">
+<div class="w-3 h-3 rounded-full bg-surface-variant"></div> أخرى (٢٥٪)
+                         </li>
+</ul>
+</div>
+<div class="w-24 h-24 rounded-full relative overflow-hidden bg-surface-variant" style="background: conic-gradient(from 0deg, theme('colors.primary-container') 0% 45%, theme('colors.secondary-container') 45% 75%, theme('colors.surface-variant') 75% 100%);">
+<!-- Donut hole -->
+<div class="absolute inset-4 bg-surface-container-lowest rounded-full shadow-inner"></div>
+</div>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-md">تصدير التقارير</h3>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant/20 group active:scale-95 duration-150">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors">picture_as_pdf</span>
+<span class="font-label-md text-label-md text-on-surface">التقرير المالي الشهري</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-sm">download</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant/20 group active:scale-95 duration-150">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors">picture_as_pdf</span>
+<span class="font-label-md text-label-md text-on-surface">تقرير أداء الأطباء</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-sm">download</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl flex justify-around items-center px-4 py-2 pb-safe md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-label-sm">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-label-sm text-label-sm font-bold">التحليلات</span> <!-- Semantic mapping: "Analytics" relates loosely to appointments/overview, highlighting this as active for context, though "الرئيسية" could also work. Highlighted per intent fallback -->
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">group</span>
+<span class="font-label-sm text-label-sm">المرضى</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-label-sm text-label-sm">الإعدادات</span>
+</a>
+</nav>
+</body></html>

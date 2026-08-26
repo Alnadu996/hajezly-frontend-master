@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إعدادات النظام - حاجزلي</title>
+<!-- Fonts: Cairo & Tajawal -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "primary": "#004953",
+                    "outline-variant": "#bec8ca",
+                    "surface-container": "#eeeeee",
+                    "primary-container": "#00636f",
+                    "secondary-container": "#cce8ea",
+                    "on-primary-fixed": "#001f24",
+                    "on-surface": "#1a1c1c",
+                    "outline": "#6f797b",
+                    "tertiary-container": "#4b5978",
+                    "on-tertiary-fixed-variant": "#394764",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed-variant": "#004f58",
+                    "surface-variant": "#e2e2e2",
+                    "tertiary": "#34425f",
+                    "on-tertiary-container": "#c2d0f4",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3f484a",
+                    "inverse-on-surface": "#f1f1f1",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#a4eefc",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#0b1b36",
+                    "secondary": "#4a6365",
+                    "surface": "#f9f9f9",
+                    "tertiary-fixed-dim": "#b8c6ea",
+                    "inverse-surface": "#2f3131",
+                    "surface-container-high": "#e8e8e8",
+                    "on-primary-container": "#93dcea",
+                    "inverse-primary": "#88d2df",
+                    "secondary-fixed": "#cce8ea",
+                    "on-secondary-fixed-variant": "#324b4d",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#051f21",
+                    "surface-bright": "#f9f9f9",
+                    "on-background": "#1a1c1c",
+                    "surface-tint": "#0d6874",
+                    "on-secondary-container": "#50696b",
+                    "background": "#f9f9f9",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-highest": "#e2e2e2",
+                    "primary-fixed-dim": "#88d2df",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b1cbce"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "xl": "32px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Cairo"],
+                    "headline-sm": ["Cairo"],
+                    "title-lg": ["Cairo"],
+                    "headline-md": ["Cairo"],
+                    "body-md": ["Tajawal"],
+                    "headline-lg-mobile": ["Cairo"],
+                    "body-lg": ["Tajawal"],
+                    "display-lg": ["Cairo"],
+                    "label-lg": ["Tajawal"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "800"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+<!-- Mobile Container Wrapper -->
+<div class="md:hidden flex flex-col min-h-screen relative pb-safe">
+<!-- TopAppBar (from JSON) -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm flex items-center justify-between px-margin-mobile py-sm z-40">
+<!-- Leading Icon -->
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+<!-- Headline -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed-dim">
+                حاجزلي
+            </h1>
+<!-- Trailing Avatar -->
+<button class="active:scale-95 duration-150">
+<img alt="صورة الملف الشخصي" class="w-10 h-10 rounded-full border border-surface-variant object-cover" data-alt="A small, professional circular avatar portrait of a middle Eastern male dentist in a bright clinical setting. High resolution, well lit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWvYQIj3k9tNfj01St4LT33crV37dkgi89XwLa036bxI3hlpHlZjBeuKV2j9z6sqraU83bV-W6NhOaQ85oDn86knEtKY4G68DT4R3sYvVCQkxEsPVnPQ0wrzKcZeOzuMZPUyK_titoqnyvanLKfGkwgdpF7WcD6jcnRBpuM0HeegEQyxWxNVmvvoXfgKxwCLCNY5zXXNhUoW3uLwzulMZnDhaIz08XrDsc8__WR-VO63x-fDefzIxo"/>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin-mobile py-lg pb-32 flex flex-col gap-md">
+<div class="mb-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">إعدادات النظام</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">إدارة تفضيلات العيادة وحسابك الشخصي</p>
+</div>
+<!-- Settings Sections (Cards) -->
+<!-- Account Section -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm">
+<div class="flex items-center gap-sm mb-md pb-sm border-b border-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<h3 class="font-title-lg text-title-lg text-primary">الحساب الشخصي</h3>
+</div>
+<ul class="flex flex-col gap-sm">
+<li class="flex items-center justify-between py-2 active:bg-surface-container-low rounded-lg px-2 transition-colors">
+<span class="font-body-lg text-body-lg text-on-surface">تعديل الملف الشخصي</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_left</span>
+</li>
+<li class="flex items-center justify-between py-2 active:bg-surface-container-low rounded-lg px-2 transition-colors">
+<span class="font-body-lg text-body-lg text-on-surface">تغيير كلمة المرور</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_left</span>
+</li>
+</ul>
+</section>
+<!-- Clinic Info Section -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm">
+<div class="flex items-center gap-sm mb-md pb-sm border-b border-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="local_hospital">local_hospital</span>
+<h3 class="font-title-lg text-title-lg text-primary">معلومات العيادة</h3>
+</div>
+<ul class="flex flex-col gap-sm">
+<li class="flex items-center justify-between py-2 active:bg-surface-container-low rounded-lg px-2 transition-colors">
+<span class="font-body-lg text-body-lg text-on-surface">أوقات العمل</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_left</span>
+</li>
+<li class="flex items-center justify-between py-2 active:bg-surface-container-low rounded-lg px-2 transition-colors">
+<span class="font-body-lg text-body-lg text-on-surface">إعدادات الفروع</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_left</span>
+</li>
+</ul>
+</section>
+<!-- Notifications Section -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm">
+<div class="flex items-center gap-sm mb-md pb-sm border-b border-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<h3 class="font-title-lg text-title-lg text-primary">الإشعارات</h3>
+</div>
+<ul class="flex flex-col gap-md">
+<li class="flex items-center justify-between px-2">
+<span class="font-body-lg text-body-lg text-on-surface">إشعارات الرسائل النصية (SMS)</span>
+<div class="w-10 h-6 bg-primary-container rounded-full relative">
+<div class="w-4 h-4 bg-on-primary rounded-full absolute top-1 left-1"></div>
+</div>
+</li>
+<li class="flex items-center justify-between px-2">
+<span class="font-body-lg text-body-lg text-on-surface">تذكير المواعيد التلقائي</span>
+<div class="w-10 h-6 bg-primary-container rounded-full relative">
+<div class="w-4 h-4 bg-on-primary rounded-full absolute top-1 left-1"></div>
+</div>
+</li>
+<li class="flex flex-col gap-xs py-2 px-2">
+<label class="font-body-md text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+        رابط خرائط جوجل
+    </label>
+<input class="w-full bg-surface border border-surface-variant rounded-lg p-2 text-body-md focus:outline-none focus:border-primary" placeholder="https://maps.google.com/..." type="text"/>
+</li></ul>
+</section>
+<button class="w-full bg-error-container text-on-error-container font-label-lg text-label-lg py-md rounded-lg mt-sm flex justify-center items-center gap-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                تسجيل الخروج
+            </button>
+</main>
+<!-- BottomNavBar (from JSON) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest dark:bg-inverse-surface shadow-lg flex justify-around items-center px-4 py-2 pb-safe">
+<!-- Inactive: Dashboard -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-xs">الرئيسية</span>
+</button>
+<!-- Inactive: Calendar -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-xs">المواعيد</span>
+</button>
+<!-- Inactive: Patients -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="font-label-sm text-xs">المرضى</span>
+</button>
+<!-- ACTIVE: Settings -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200 min-w-[80px]">
+<span class="material-symbols-outlined mb-1 text-primary" data-icon="settings">settings</span>
+<span class="font-label-sm text-xs text-primary font-bold">الإعدادات</span>
+</button>
+</nav>
+</div>
+</body></html>
+
+2

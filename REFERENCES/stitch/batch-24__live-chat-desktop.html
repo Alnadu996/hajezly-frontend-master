@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>حجزلي - المحادثات المباشرة</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Design System Tokens) -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9f9",
+                        "on-tertiary-container": "#c2d0f4",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed": "#a4eefc",
+                        "surface-variant": "#e2e2e2",
+                        "tertiary": "#34425f",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#4a6365",
+                        "tertiary-container": "#4b5978",
+                        "secondary-fixed-dim": "#b1cbce",
+                        "on-surface": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001f24",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#394764",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed": "#d8e2ff",
+                        "primary-container": "#00636f",
+                        "secondary-fixed": "#cce8ea",
+                        "on-secondary-fixed-variant": "#324b4d",
+                        "on-surface-variant": "#3f484a",
+                        "on-primary-container": "#93dcea",
+                        "on-tertiary-fixed": "#0b1b36",
+                        "primary-fixed-dim": "#88d2df",
+                        "surface-dim": "#dadada",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#88d2df",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary": "#004953",
+                        "on-primary-fixed-variant": "#004f58",
+                        "tertiary-fixed-dim": "#b8c6ea",
+                        "surface-container": "#eeeeee",
+                        "surface-container-low": "#f3f3f3",
+                        "outline-variant": "#bec8ca",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-bright": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#051f21",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#50696b",
+                        "inverse-surface": "#2f3131",
+                        "outline": "#6f797b",
+                        "secondary-container": "#cce8ea",
+                        "on-background": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0d6874"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "base": "8px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Cairo"],
+                        "headline-lg": ["Cairo"],
+                        "title-lg": ["Cairo"],
+                        "headline-lg-mobile": ["Cairo"],
+                        "headline-md": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "headline-sm": ["Cairo"],
+                        "body-md": ["Tajawal"],
+                        "label-lg": ["Tajawal"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline-md, .font-headline-sm, .font-title-lg { font-family: 'Cairo', sans-serif; }
+        
+        /* Scrollbar styling for chat */
+        .chat-scroll::-webkit-scrollbar { width: 6px; }
+        .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+        .chat-scroll::-webkit-scrollbar-thumb { background-color: #bec8ca; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-[calc(100%-280px)] h-16 flex items-center justify-between px-lg z-40 bg-surface shadow-sm transition-all">
+<!-- Right side (Search & Nav Links in RTL) -->
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="font-body-md text-body-md bg-surface-container-low border-none rounded-full py-2 pr-10 pl-4 w-64 focus:ring-2 focus:ring-primary text-on-surface placeholder:text-outline" placeholder="بحث..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">الرياض</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">جدة</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">الدمام</a>
+</nav>
+</div>
+<!-- Left side (Actions & Profile in RTL) -->
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dark_mode</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<button class="relative p-2 text-primary hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="flex items-center gap-2 mr-2 hover:bg-surface-container-high p-1 pr-2 rounded-full transition-all">
+<img alt="صورة الطبيب الشخصية" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a Middle Eastern male dentist in a clean, brightly lit clinical setting, wearing scrubs. High quality, corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByMqhmktbDeLH5c0uEVGCFjdzfIznlDcVY3xas91OU_SL58RQlkCbUsCqsxW-HI63rDZ0cMFGs34ojyltvcS0refbVZphHf9Csh5_HhOQglHh0-m5awkyuU7KmV-6yc5bHfjM27G9nYpk0DdaJtvP1PO2ELdkOyTbV2vuO0H4uWskrgoKVjBrGiZunrYHAPhEy57kBcHPyYKBH9BoPAPzIQriHZ-Bi531EMM-cJpJmG98PepTaC-k2"/>
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">arrow_drop_down</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed right-0 top-0 h-full w-[280px] bg-surface-container-lowest shadow-sm border-l border-outline-variant flex flex-col z-50">
+<!-- Brand Header -->
+<div class="p-lg flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h1 class="font-headline-md text-[20px] font-bold text-primary leading-tight">حجزلي</h1>
+<p class="font-body-md text-[12px] text-on-surface-variant">إدارة عيادة الأسنان</p>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="px-md mb-md">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg py-3 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors scale-98 active:scale-95">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">add</span>
+                موعد جديد
+            </button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto px-sm flex flex-col gap-1 pb-lg">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                لوحة القيادة
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+                المواعيد
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+                المرضى
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-primary rounded-lg font-bold font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+                التواصل الموحد
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+                التحليلات
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">app_registration</span>
+                تسجيل العيادة
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                الإعدادات
+            </a>
+</nav>
+<!-- Footer Links -->
+<div class="p-sm border-t border-outline-variant mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+                المساعدة
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container transition-colors rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                تسجيل الخروج
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-[64px] pr-[280px] h-screen flex flex-col bg-surface-container-low">
+<!-- Page Header -->
+<div class="px-lg py-md flex items-center justify-between shrink-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">المحادثات المباشرة</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">إدارة التواصل مع المرضى والرد على استفساراتهم.</p>
+</div>
+<!-- Quick Actions Filter -->
+<div class="flex bg-surface-container-lowest rounded-full p-1 shadow-sm border border-outline-variant">
+<button class="px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label-lg text-label-lg transition-colors">الكل</button>
+<button class="px-4 py-1.5 text-on-surface-variant hover:bg-surface-container rounded-full font-label-lg text-label-lg transition-colors">غير مقروءة</button>
+<button class="px-4 py-1.5 text-on-surface-variant hover:bg-surface-container rounded-full font-label-lg text-label-lg transition-colors">مؤرشفة</button>
+</div>
+</div>
+<!-- Chat App Layout (Bento-style Container) -->
+<div class="flex-1 m-lg mt-0 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant overflow-hidden flex flex-row">
+<!-- RIGHT SIDE PANEL (Patient Context) -->
+<aside class="w-80 border-l border-outline-variant bg-surface flex flex-col shrink-0">
+<!-- Patient Profile Summary -->
+<div class="p-lg flex flex-col items-center text-center border-b border-outline-variant relative overflow-hidden">
+<!-- Subtle background decoration -->
+<div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-primary-container/20 to-transparent"></div>
+<div class="relative">
+<img alt="صورة المريض" class="w-24 h-24 rounded-full object-cover border-4 border-surface shadow-sm mb-3" data-alt="A portrait of a young Middle Eastern male patient, relaxed and smiling slightly, well-lit studio photography, clean white background, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHUYwz6e7cmzg4BJYHVs3c1xuVsGiHErAGY53SFb_bAI3_oMnvDnd2e1fQ-0Ab0oxIue07iwD8vaP287hQnrSsNEqHCRe1aahazvYsssV4z8RH45TYju4bFTFfklJwBlQlF9MGl-OAz-Q6zsah8VZzlvCjSZd7m40hWB1FtCBCnOIsXbSSKiK9cNYjDkYf2efp5da-UWCrPk9P3inqNyUhbG6sHT18TIVk_y8mW084ijOuGiZqYlNf"/>
+<span class="absolute bottom-4 right-1 w-4 h-4 bg-surface-tint border-2 border-surface rounded-full"></span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">سالم الدوسري</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-surface-tint" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        متصل الآن
+                    </p>
+<div class="flex gap-2 mt-4 w-full">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 border border-outline bg-surface text-on-surface rounded-lg hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">call</span>
+                            اتصال
+                        </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 bg-primary text-on-primary rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+                            الملف
+                        </button>
+</div>
+</div>
+<!-- Patient Clinical Details -->
+<div class="flex-1 overflow-y-auto p-lg flex flex-col gap-md">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">info</span>
+                            تفاصيل المريض
+                        </h4>
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">رقم الملف</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">#PR-8472</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">العمر</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">32 سنة</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">الفئة</span>
+<span class="px-2 py-0.5 bg-tertiary-container text-on-tertiary-container rounded text-xs font-medium">تأمين VIP</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">calendar_clock</span>
+                            سجل الزيارات
+                        </h4>
+<div class="space-y-2">
+<!-- Next Appointment -->
+<div class="flex items-start gap-3 p-3 bg-secondary-container rounded-xl border border-secondary-fixed">
+<div class="mt-0.5 w-8 h-8 rounded-full bg-surface flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">الموعد القادم</p>
+<p class="font-body-md text-[13px] text-on-secondary-container mt-1">غداً، 10:30 صباحاً</p>
+<p class="font-body-md text-[12px] text-on-secondary-container opacity-80">تنظيف وتلميع أسنان</p>
+</div>
+</div>
+<!-- Last Visit -->
+<div class="flex items-start gap-3 p-3 bg-surface rounded-xl border border-outline-variant">
+<div class="mt-0.5 w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">history</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">آخر زيارة</p>
+<p class="font-body-md text-[13px] text-on-surface-variant mt-1">منذ 3 أسابيع (12 أكتوبر)</p>
+<p class="font-body-md text-[12px] text-outline">فحص دوري - د. أحمد</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- LEFT SIDE (Active Chat View) -->
+<section class="flex-1 flex flex-col bg-[#fdfdfd] relative">
+<!-- Chat Header -->
+<header class="h-16 px-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest shrink-0 z-10">
+<div class="flex items-center gap-3">
+<div>
+<h3 class="font-title-lg text-[18px] text-on-surface">سالم الدوسري</h3>
+<p class="font-body-md text-[12px] text-surface-tint flex items-center gap-1">
+                                يكتب الآن...
+                            </p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">push_pin</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-lg chat-scroll bg-[#fdfdfd] flex flex-col gap-4 relative">
+<!-- Date Divider -->
+<div class="flex items-center justify-center my-2">
+<span class="px-3 py-1 bg-surface-container-low text-on-surface-variant rounded-full text-xs font-body-md border border-outline-variant">اليوم</span>
+</div>
+<!-- Message: Patient (Incoming - Right aligned visually in RTL) -->
+<div class="flex items-end gap-2 max-w-[75%]">
+<img alt="سالم" class="w-8 h-8 rounded-full object-cover shrink-0 mb-1" data-alt="A small thumbnail portrait of a young Middle Eastern male patient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCpjv2PktFDgtn1MNTXbhfkUamSmqaKr77ihHNL-fEyTYOT0dSxXb43-Y9AddQ-xE3gyAk17Py3uBKqkqj8yNC7jnHuD75t5gV3MbNVGZaZEYUReGZmAzI5sc8aRcnfsROg_r2Srfgvv1ZTn52kN4dUTdD-c7Ve83xCsxuXiyGjtHKT8vF-rkCcMh5N1UohuucN1toFtip0A1tt4va8_pyopDn2EeeZG8lAnqDzIPCGKIcAMYY14q5"/>
+<div class="flex flex-col gap-1">
+<div class="bg-surface-container text-on-surface p-3 rounded-2xl rounded-tr-sm shadow-sm border border-outline-variant/30 font-body-md text-[15px] leading-relaxed">
+                                السلام عليكم، هل يمكنني تأجيل موعدي غداً إلى يوم الخميس القادم؟
+                            </div>
+<span class="text-[11px] text-outline px-1 font-body-md">10:15 ص</span>
+</div>
+</div>
+<!-- Message: Staff (Outgoing - Left aligned visually in RTL) -->
+<div class="flex items-end gap-2 max-w-[75%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mb-1 text-xs font-bold">
+                            العيادة
+                        </div>
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary-container text-on-primary-container p-3 rounded-2xl rounded-tl-sm shadow-sm font-body-md text-[15px] leading-relaxed">
+                                وعليكم السلام ورحمة الله أستاذ سالم. دعني أتحقق من جدول المواعيد المتاحة ليوم الخميس. لحظات من فضلك.
+                            </div>
+<div class="flex items-center gap-1 px-1">
+<span class="text-[11px] text-outline font-body-md">10:18 ص</span>
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 0;">done_all</span>
+</div>
+</div>
+</div>
+<!-- Message: Staff (Outgoing) -->
+<div class="flex items-end gap-2 max-w-[75%] self-end flex-row-reverse mt-2">
+<div class="w-8 shrink-0"></div> <!-- Spacer for alignment -->
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary-container text-on-primary-container p-3 rounded-2xl rounded-tl-sm shadow-sm font-body-md text-[15px] leading-relaxed">
+                                يتوفر لدينا موعد يوم الخميس الساعة 4:00 عصراً مع د. أحمد. هل يناسبك هذا الوقت؟
+                            </div>
+<div class="flex items-center gap-1 px-1">
+<span class="text-[11px] text-outline font-body-md">10:20 ص</span>
+<span class="material-symbols-outlined text-[14px] text-outline" style="font-variation-settings: 'FILL' 0;">done</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-md bg-surface border-t border-outline-variant mt-auto">
+<!-- Quick Replies -->
+<div class="flex gap-2 mb-3 overflow-x-auto pb-1 scrollbar-hide">
+<button class="px-3 py-1.5 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-full text-xs font-label-md text-on-surface-variant whitespace-nowrap transition-colors">نعم، تم تأكيد الموعد</button>
+<button class="px-3 py-1.5 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-full text-xs font-label-md text-on-surface-variant whitespace-nowrap transition-colors">عفواً، لا يوجد مواعيد متاحة</button>
+<button class="px-3 py-1.5 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-full text-xs font-label-md text-on-surface-variant whitespace-nowrap transition-colors">يرجى تزويدنا برقم الهوية</button>
+</div>
+<!-- Input Box -->
+<div class="flex items-end gap-2 bg-surface-container-lowest border border-outline-variant rounded-2xl p-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<button class="p-2 text-outline hover:text-on-surface-variant hover:bg-surface-container rounded-full transition-colors shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">attach_file</span>
+</button>
+<button class="p-2 text-outline hover:text-on-surface-variant hover:bg-surface-container rounded-full transition-colors shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">sentiment_satisfied</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface placeholder:text-outline py-2.5 max-h-32 min-h-[44px]" placeholder="اكتب رسالة..." rows="1"></textarea>
+<button class="p-3 bg-primary text-on-primary rounded-xl hover:bg-primary-container hover:text-on-primary-container transition-colors shrink-0 shadow-sm self-end mb-0.5">
+<span class="material-symbols-outlined text-[20px] rtl:rotate-180" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>
+
+2

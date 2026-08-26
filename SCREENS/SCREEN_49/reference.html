@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المواعيد - عيادة الأسنان</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary": "#4a6365",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0d6874",
+                        "tertiary": "#34425f",
+                        "outline-variant": "#bec8ca",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "on-tertiary-fixed-variant": "#394764",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "background": "#f9f9f9",
+                        "surface-container-low": "#f3f3f3",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-tertiary-fixed": "#0b1b36",
+                        "primary-container": "#00636f",
+                        "on-background": "#1a1c1c",
+                        "surface-dim": "#dadada",
+                        "on-secondary-container": "#50696b",
+                        "on-secondary-fixed": "#051f21",
+                        "secondary-fixed": "#cce8ea",
+                        "primary-fixed-dim": "#88d2df",
+                        "on-secondary-fixed-variant": "#324b4d",
+                        "secondary-container": "#cce8ea",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001f24",
+                        "on-surface-variant": "#3f484a",
+                        "surface-container": "#eeeeee",
+                        "primary": "#004953",
+                        "inverse-primary": "#88d2df",
+                        "on-tertiary-container": "#c2d0f4",
+                        "outline": "#6f797b",
+                        "tertiary-fixed-dim": "#b8c6ea",
+                        "tertiary-fixed": "#d8e2ff",
+                        "tertiary-container": "#4b5978",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b1cbce",
+                        "on-primary-container": "#93dcea",
+                        "primary-fixed": "#a4eefc",
+                        "on-surface": "#1a1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Cairo"],
+                        "label-lg": ["Tajawal"],
+                        "title-lg": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "body-md": ["Tajawal"],
+                        "headline-md": ["Cairo"],
+                        "headline-sm": ["Cairo"],
+                        "headline-lg": ["Cairo"],
+                        "headline-lg-mobile": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "800" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f9f9f9; }
+        h1, h2, h3, h4, h5, h6, .cairo-font { font-family: 'Cairo', sans-serif; }
+        
+        .timeline-slot::before {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            width: 8px;
+            height: 1px;
+            background-color: #e2e2e2;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased pb-[80px]">
+<div class="md:hidden w-full min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface shadow-sm z-40 flex items-center justify-between px-margin-mobile py-sm">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile text-primary cairo-font font-bold">حاجزلي</h1>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="صورة الملف الشخصي" class="w-full h-full object-cover" data-alt="A highly detailed close-up professional headshot of a Middle Eastern male dentist in a pristine clinical setting, soft daylight illuminating his face, wearing crisp blue scrubs, sterile modern background, bright and reassuring aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn_JKnv2JJZuJIhndE0VAVfa3KyZR_OdTMFYWK7rLY3lDb131VAPvGYoMPUKhRHysAUo0mtTh6RUk-Gg2J8jDWSw0InFiJ6Tdcl6zFySh3yI4i6rvpQzXkRScg3ptaeQs5AAcGOB_DP8is2i8qMrA997G3dtYPeBnO3MQyOtrfoxRXcNmpyoHxSL1EV2_ddQpxUtzbCGzMfRfNV5RSfN61uJippQHOceB7B0cenUdj8tjhqF-f1FH-"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full px-margin-mobile pt-lg pb-xl">
+<!-- Date Picker Header -->
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-headline-sm text-headline-sm cairo-font text-on-surface">أجندة اليوم</h2>
+<div class="flex items-center gap-2 bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">12 أكتوبر, 2023</span>
+</div>
+</div>
+<!-- Mini Calendar Strip -->
+<div class="flex justify-between items-center mb-xl overflow-x-auto gap-2 pb-2 hide-scrollbar">
+<div class="flex flex-col items-center justify-center p-3 rounded-lg min-w-[60px] bg-surface-container-low border border-outline-variant text-on-surface-variant">
+<span class="font-label-lg text-label-lg mb-1">الأحد</span>
+<span class="font-headline-sm text-headline-sm cairo-font">10</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg min-w-[60px] bg-surface-container-low border border-outline-variant text-on-surface-variant">
+<span class="font-label-lg text-label-lg mb-1">الإثنين</span>
+<span class="font-headline-sm text-headline-sm cairo-font">11</span>
+</div>
+<!-- Active Day -->
+<div class="flex flex-col items-center justify-center p-3 rounded-lg min-w-[60px] bg-primary text-on-primary shadow-sm border border-primary">
+<span class="font-label-lg text-label-lg mb-1">الثلاثاء</span>
+<span class="font-headline-sm text-headline-sm cairo-font">12</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg min-w-[60px] bg-surface-container-low border border-outline-variant text-on-surface-variant">
+<span class="font-label-lg text-label-lg mb-1">الأربعاء</span>
+<span class="font-headline-sm text-headline-sm cairo-font">13</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg min-w-[60px] bg-surface-container-low border border-outline-variant text-on-surface-variant">
+<span class="font-label-lg text-label-lg mb-1">الخميس</span>
+<span class="font-headline-sm text-headline-sm cairo-font">14</span>
+</div>
+</div>
+<!-- Timeline View -->
+<div class="relative border-r-2 border-surface-variant pr-4 space-y-6">
+<!-- 09:00 AM Slot -->
+<div class="relative timeline-slot flex gap-4">
+<div class="absolute -right-[23px] bg-surface py-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">09:00</span>
+</div>
+<div class="mt-8 w-full bg-surface shadow-sm border border-outline-variant rounded-xl p-4 mr-10 relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-title-lg text-title-lg cairo-font text-on-surface">أحمد عبدالله</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">فحص دوري وتنظيف</p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-xs px-2 py-1 rounded-md font-medium">مؤكد</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md text-xs">09:00 - 09:30</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="chair_alt">chair_alt</span>
+<span class="font-body-md text-body-md text-xs">عيادة 1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 10:00 AM Slot -->
+<div class="relative timeline-slot flex gap-4">
+<div class="absolute -right-[23px] bg-surface py-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">10:00</span>
+</div>
+<div class="mt-8 w-full bg-surface shadow-sm border border-outline-variant rounded-xl p-4 mr-10 relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-[#d32f2f]"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-title-lg text-title-lg cairo-font text-on-surface">فاطمة سعيد</h3>
+<p class="font-body-md text-body-md text-error">حالة طارئة - ألم حاد</p>
+</div>
+<span class="bg-error-container text-on-error-container text-xs px-2 py-1 rounded-md font-medium">طوارئ</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md text-xs">10:00 - 11:00</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="chair_alt">chair_alt</span>
+<span class="font-body-md text-body-md text-xs">عيادة 2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 11:00 AM Slot (Empty) -->
+<div class="relative timeline-slot flex gap-4 h-12">
+<div class="absolute -right-[23px] bg-surface py-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">11:00</span>
+</div>
+<div class="w-full flex items-center justify-center mr-10 border border-dashed border-outline-variant rounded-xl text-on-surface-variant bg-surface-container-low/50">
+<span class="font-body-md text-body-md">وقت متاح</span>
+</div>
+</div>
+<!-- 12:00 PM Slot -->
+<div class="relative timeline-slot flex gap-4">
+<div class="absolute -right-[23px] bg-surface py-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">12:00</span>
+</div>
+<div class="mt-8 w-full bg-surface shadow-sm border border-outline-variant rounded-xl p-4 mr-10 relative overflow-hidden opacity-70">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-[#f57c00]"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-title-lg text-title-lg cairo-font text-on-surface">عمر خالد</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">استشارة تقويم</p>
+</div>
+<span class="bg-[#ffe0b2] text-[#e65100] text-xs px-2 py-1 rounded-md font-medium">قيد الانتظار</span>
+</div>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-surface-variant">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md text-xs">12:00 - 12:30</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="chair_alt">chair_alt</span>
+<span class="font-body-md text-body-md text-xs">عيادة 1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-lowest shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl">
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16 h-14 rounded-xl">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-[11px]">الرئيسية</span>
+</button>
+<!-- Active: Appointments -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200 h-14 w-20">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-label-sm text-[11px] font-bold">المواعيد</span>
+</button>
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16 h-14 rounded-xl">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="font-label-sm text-[11px]">المرضى</span>
+</button>
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16 h-14 rounded-xl">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-sm text-[11px]">الإعدادات</span>
+</button>
+</nav>
+<!-- Floating Action Button (Add Appointment) -->
+<button class="fixed bottom-[85px] left-4 bg-primary-container text-on-primary-container w-14 h-14 rounded-2xl shadow-lg flex items-center justify-center hover:bg-primary active:scale-90 transition-all z-40">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+</div>
+</body></html>
+
+4

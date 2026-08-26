@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>حجزلي - صندوق الوارد الموحد</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f1f1f1",
+                        "background": "#f9f9f9",
+                        "on-primary-container": "#93dcea",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#88d2df",
+                        "primary-fixed": "#a4eefc",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-surface-variant": "#3f484a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#4b5978",
+                        "tertiary-fixed-dim": "#b8c6ea",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#b1cbce",
+                        "primary": "#004953",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-container": "#cce8ea",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#00636f",
+                        "secondary-fixed": "#cce8ea",
+                        "on-tertiary-fixed": "#0b1b36",
+                        "on-secondary-fixed": "#051f21",
+                        "primary-fixed-dim": "#88d2df",
+                        "on-tertiary-fixed-variant": "#394764",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#324b4d",
+                        "surface-dim": "#dadada",
+                        "secondary": "#4a6365",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "outline": "#6f797b",
+                        "surface-tint": "#0d6874",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "outline-variant": "#bec8ca",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#50696b",
+                        "on-tertiary-container": "#c2d0f4",
+                        "tertiary": "#34425f",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Cairo"],
+                        "headline-md": ["Cairo"],
+                        "headline-lg": ["Cairo"],
+                        "label-lg": ["Tajawal"],
+                        "body-md": ["Tajawal"],
+                        "title-lg": ["Cairo"],
+                        "headline-sm": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "headline-lg-mobile": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "800" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim shadow-sm w-full top-0 sticky z-50">
+<div class="flex items-center justify-between px-margin-mobile py-sm w-full h-[64px]">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-md text-headline-md-mobile text-primary dark:text-primary-fixed-dim font-bold">
+                حجزلي
+            </div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden flex items-center justify-center">
+<img alt="صورة الملف الشخصي" class="w-full h-full object-cover" data-alt="A small profile picture of a professional Middle Eastern female clinic receptionist in a light, sterile environment. Professional, bright lighting, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPbRnJh5ZHe4Cg7O_T6tokeFpnZI3Uuw0L0qLfq2rwRvVxmVPaQ20xnXLJCg0Kg17sVGW3m-s-naGLBGtV1NG872Qt2NbOEGE05d6gcLq5_9oGlh0LmwhxvXKnUGSQgrpWWELSszHXVGi5DBGBAJYw1ukkoU0Ht3FFiuYQYT7Sbo1xkFByYmdCw4mfTytf_OCqLdk7lp8A_4YH5lwtmkJexBv5lDRKEVkk4JpON2phBY27g99XbRY0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto pb-[80px] bg-background">
+<!-- Inbox Header & Filters -->
+<div class="px-margin-mobile py-md bg-surface border-b border-outline-variant/30 sticky top-0 z-40">
+<h1 class="font-headline-sm text-headline-sm text-primary mb-sm">الرسائل</h1>
+<!-- Filter Toggles -->
+<div class="flex space-x-reverse space-x-2 overflow-x-auto pb-2 scrollbar-hide">
+<label class="flex-shrink-0 relative flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="px-4 py-1.5 rounded-full border border-primary text-primary peer-checked:bg-primary peer-checked:text-on-primary font-label-lg text-label-lg transition-colors">
+                        الكل
+                    </div>
+</label>
+<label class="flex-shrink-0 relative flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container font-label-lg text-label-lg transition-colors flex items-center gap-1">
+                        غير مقروءة <span class="bg-error text-on-error rounded-full px-1.5 py-0.5 text-[10px] mr-1">3</span>
+</div>
+</label>
+<label class="flex-shrink-0 relative flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container font-label-lg text-label-lg transition-colors">
+                        المعلقة
+                    </div>
+</label>
+</div>
+</div>
+<!-- Conversation List -->
+<div class="divide-y divide-surface-container-highest">
+<!-- Conversation Item 1 (Unread, WhatsApp, Manual Review) -->
+<div class="flex items-start gap-3 p-margin-mobile bg-primary-container/5 hover:bg-surface-container-low transition-colors cursor-pointer relative">
+<div class="w-2 h-2 bg-primary rounded-full absolute right-2 top-1/2 -translate-y-1/2"></div>
+<div class="w-12 h-12 rounded-full bg-surface-variant shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of an older Middle Eastern man with a white beard, wearing traditional Saudi attire. Soft natural lighting, professional quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAouzpx0gljR6xD8UpdbiMRGnaUPKlCYJMPygaCZmS_0_lmcbK1rWrhe4xWR8A7rRi10T96EFiy6Xj2euiCbxfhOSKFQK6bO982E5ZyQVo0fJi4B-n6PI5LXNKV6yaMSZqqdcULiy7KTJd4B0XyQ7XN96pUuGFHxyfgbK7D_VcdsoVcGtmuL5YkRgO-d-qsPZ9aQEoIpIBWiWXOBoqw6YyvBk3LPglxLrgSAemsX_1EATuhO7ycfysb"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate pr-2 font-bold">أحمد عبدالله</h3>
+<span class="text-xs text-on-surface-variant shrink-0">10:42 ص</span>
+</div>
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="forum" style="font-variation-settings: 'FILL' 1;">forum</span> <!-- Representing WhatsApp -->
+<p class="font-body-md text-body-md text-on-surface truncate font-bold">أريد تغيير موعد الحشو من فضلك</p>
+</div>
+<div class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-sm text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="person_raised_hand">person_raised_hand</span>
+                        يتطلب تدخل بشري
+                    </div>
+</div>
+</div>
+<!-- Conversation Item 2 (Read, SMS) -->
+<div class="flex items-start gap-3 p-margin-mobile hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container shrink-0 flex items-center justify-center font-title-lg font-bold">
+                    س
+                </div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate">سارة خالد</h3>
+<span class="text-xs text-on-surface-variant shrink-0">أمس</span>
+</div>
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-xs text-secondary" data-icon="sms">sms</span> <!-- Representing SMS -->
+<p class="font-body-md text-body-md text-on-surface-variant truncate">تم تأكيد الموعد غداً الساعة 4 م</p>
+</div>
+</div>
+</div>
+<!-- Conversation Item 3 (Read, WhatsApp, Bot handled) -->
+<div class="flex items-start gap-3 p-margin-mobile hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-variant shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young Middle Eastern boy smiling. Bright lighting, professional portrait style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1gsU8c3w-n8YpdnpgLWBNUPKqan3cBF2oiXeDhrZHW_8RW9w81Sg1m7cV2Ig-J-bSRjIBNCbZnXtyBRuYgvdn19zXZSsvBOCQ_VQWFwDUlTsNfqF-8-OKQqaKfiLUYsE7i6gwVN5BXWlKrSpsH-p930h8XBXBLcOUjoG2zmt7vhVCAYZ4UaMrMDAm8nZER1NKCIGPRuxEFT5S_YJhvu1LHjWIU3vjGTjK9H5xdOegvkytm1HoIANE"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate">محمد (مريض جديد)</h3>
+<span class="text-xs text-on-surface-variant shrink-0">الإثنين</span>
+</div>
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="forum" style="font-variation-settings: 'FILL' 1;">forum</span>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">شكراً لك</p>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-sm text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="smart_toy">smart_toy</span>
+                        مُعالج آلياً
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] pb-safe">
+<div class="flex justify-around items-center px-4 py-2 w-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-2 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">الرئيسية</span>
+</a>
+<!-- Active State: Messages/Inbox (Mapped to closest intent - maybe Appointments or a new tab if it was in JSON, but we follow JSON strictly. The prompt implies this is a new 'Inbox' feature not explicitly in the BottomNav JSON list, but we must use the provided JSON. I will map it to 'الرئيسية' as a fallback, but 'المواعيد' might be closer. Actually, let's keep Dashboard active or just add the Messages if we are extending it, but strict rules say DO NOT alter JSON. I will assume it's part of the main dashboard flow or a separate top-level destination. Let's make 'الرئيسية' active for now as it's the default entry.) -->
+<!-- Wait, the prompt says "صندوق الوارد الموحد". None of the labels strictly match. I'll make the first one active as per standard fallback if no exact match, though rules say "intent fallback". -->
+<a class="flex flex-col items-center justify-center flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-on-primary-container rounded-full px-4 py-1 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-2 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-label-sm">المواعيد</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-2 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">المرضى</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-2 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">الإعدادات</span>
+</a>
+</div>
+</nav>
+</body></html>
+
+3

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hajezly - ملف المريض</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#121c2a",
+                      "primary-fixed": "#99f0ff",
+                      "error": "#ba1a1a",
+                      "outline-variant": "#bdc8cb",
+                      "background": "#f9f9ff",
+                      "inverse-primary": "#7ad4e3",
+                      "inverse-surface": "#273140",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#d9e3f7",
+                      "surface-dim": "#d0daef",
+                      "on-secondary-fixed-variant": "#3c494a",
+                      "surface-container-high": "#dee9fd",
+                      "primary": "#00636f",
+                      "primary-fixed-dim": "#7ad4e3",
+                      "tertiary": "#585a5b",
+                      "on-tertiary-fixed": "#191c1d",
+                      "inverse-on-surface": "#ebf1ff",
+                      "on-secondary-fixed": "#111e1f",
+                      "on-tertiary-container": "#f8f9fa",
+                      "tertiary-fixed": "#e1e3e4",
+                      "tertiary-fixed-dim": "#c5c7c8",
+                      "error-container": "#ffdad6",
+                      "outline": "#6e797b",
+                      "secondary-container": "#d7e5e6",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#546162",
+                      "primary-container": "#0a7e8c",
+                      "on-secondary-container": "#5a6768",
+                      "surface-tint": "#006874",
+                      "surface-bright": "#f9f9ff",
+                      "surface-variant": "#d9e3f7",
+                      "on-surface-variant": "#3e494b",
+                      "surface-container": "#e6eeff",
+                      "surface": "#f9f9ff",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#717374",
+                      "secondary-fixed": "#d7e5e6",
+                      "on-primary-fixed-variant": "#004f58",
+                      "on-primary-fixed": "#001f24",
+                      "on-primary-container": "#ecfcff",
+                      "on-background": "#121c2a",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#bbc9ca",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#eff3ff",
+                      "on-tertiary-fixed-variant": "#454748"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin": "24px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "unit": "4px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Tajawal"
+                      ],
+                      "display-lg": [
+                              "Cairo"
+                      ],
+                      "headline-lg-mobile": [
+                              "Cairo"
+                      ],
+                      "headline-md": [
+                              "Cairo"
+                      ],
+                      "label-md": [
+                              "Tajawal"
+                      ],
+                      "body-md": [
+                              "Tajawal"
+                      ],
+                      "body-lg": [
+                              "Tajawal"
+                      ],
+                      "headline-lg": [
+                              "Cairo"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- Header / Top Bar -->
+<header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant px-md py-sm flex justify-between items-center h-16">
+<button class="text-primary p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">ملف المريض</h1>
+<button class="text-primary p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="p-md flex flex-col gap-lg">
+<!-- Patient Hero Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-sm flex flex-col items-center gap-md relative overflow-hidden">
+<div class="absolute top-0 w-full h-1/3 bg-surface-variant"></div>
+<img class="w-24 h-24 rounded-full border-4 border-surface-container-lowest shadow-md object-cover relative z-10" data-alt="A professional, well-lit studio portrait of a middle-eastern man in his mid 30s. He has a warm, confident smile, short dark hair, and a neatly trimmed beard. He is wearing a crisp white casual shirt. The background is a very soft, blurry, light teal gradient, conveying a modern, clean, and trustworthy medical environment. The lighting is bright and airy, typical of high-end corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzWNUUJF_-WEdzG3fYuwQs_ZOpeB1qo5BhrMm7j2ddnehsTQPcyJXjODIIiOAzS5uofrvQR2bKmNRLpMKVGUO22-WKms8K7SQunKpIFI5tmKaPXaK5aWinIa_w8cY_-e7HqGCDU5wchguYwRQTb9YVRbLuXCg7_di3ZBdCkEIqP1ZzCUYU8lku2nYAHx2lSO5NJmQWkAIKon2qDecqP_mWB0ykR2yN76EY7MuiQxC3XPwLHhMgYIaG"/>
+<div class="text-center relative z-10">
+<h2 class="font-headline-md text-headline-md text-on-surface">أحمد عبدالله محمد</h2>
+<p class="font-body-md text-on-surface-variant">#PT-2023-0849</p>
+<div class="mt-xs inline-flex items-center bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container ml-2"></span>
+                    مريض نشط
+                </div>
+</div>
+<!-- Fast Actions -->
+<div class="flex gap-sm w-full mt-sm">
+<button class="flex-1 bg-primary-container text-on-primary-container py-2 rounded-lg font-label-md text-label-md flex justify-center items-center gap-xs shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                    اتصال
+                </button>
+<button class="flex-1 bg-secondary-container text-primary-container py-2 rounded-lg font-label-md text-label-md flex justify-center items-center gap-xs shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                    واتساب
+                </button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant py-2 rounded-lg font-label-md text-label-md flex justify-center items-center gap-xs shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+                    حجز
+                </button>
+</div>
+</section>
+<!-- Information Cards -->
+<section class="flex flex-col gap-sm">
+<!-- Personal Info Accordion -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden" onclick="toggleAccordion('personal-info-content', 'personal-info-icon')">
+<div class="p-md flex justify-between items-center cursor-pointer">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">person</span>
+                        المعلومات الشخصية
+                    </h3>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="personal-info-icon">expand_more</span>
+</div>
+<div class="hidden px-md pb-md" id="personal-info-content">
+<div class="grid grid-cols-2 gap-sm border-t border-outline-variant pt-md">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">العمر</span>
+<span class="font-body-md text-on-surface">34 سنة</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">الجنس</span>
+<span class="font-body-md text-on-surface">ذكر</span>
+</div>
+<div class="col-span-2">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">رقم الجوال</span>
+<span class="font-body-md text-on-surface" dir="ltr">+966 50 123 4567</span>
+</div>
+<div class="col-span-2">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">فصيلة الدم</span>
+<span class="font-body-md text-on-surface" dir="ltr">O+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Medical History Accordion -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden" onclick="toggleAccordion('medical-history-content', 'medical-history-icon')">
+<div class="p-md flex justify-between items-center cursor-pointer">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">medical_information</span>
+                        التاريخ الطبي
+                    </h3>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="medical-history-icon">expand_more</span>
+</div>
+<div class="hidden px-md pb-md" id="medical-history-content">
+<div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+<div>
+<span class="block font-label-sm text-label-sm text-error">الحساسية</span>
+<div class="flex gap-xs mt-xs flex-wrap">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded-md font-label-sm text-label-sm">البنسلين</span>
+</div>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">الأمراض المزمنة</span>
+<span class="font-body-md text-on-surface">لا يوجد</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">ملاحظات الطبيب</span>
+<p class="font-body-md text-on-surface bg-surface-container p-sm rounded-md mt-xs text-sm">
+                                مريض منتظم في زيارات التنظيف الدورية. يفضل التخدير الموضعي الخفيف.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Appointments List -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-md border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">event</span>
+                        المواعيد القادمة
+                    </h3>
+</div>
+<div class="p-md flex flex-col gap-md">
+<!-- Appointment Card -->
+<div class="bg-surface-container-low p-md rounded-lg flex items-start justify-between border-r-4 border-primary-container">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-md text-[16px] text-on-surface font-bold">تنظيف أسنان وتلميع</span>
+<div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                15 أكتوبر 2023
+                            </div>
+<div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                10:30 صباحاً
+                            </div>
+<div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+                                د. سارة العتيبي
+                            </div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-label-sm text-label-sm">مؤكد</span>
+</div>
+<button class="w-full text-center font-label-md text-label-md text-primary py-2 hover:bg-surface-container transition-colors rounded">
+                        عرض السجل الكامل
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar (Mobile only) -->
+<nav class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant shadow-lg flex justify-around items-center p-xs pb-4 z-50 md:hidden">
+<a class="flex flex-col items-center p-sm text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px] mt-1">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center p-sm text-primary font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-sm text-[10px] mt-1">المرضى</span>
+</a>
+<a class="flex flex-col items-center p-sm text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-sm text-[10px] mt-1">الحجوزات</span>
+</a>
+<a class="flex flex-col items-center p-sm text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-[10px] mt-1">الإعدادات</span>
+</a>
+</nav>
+<script>
+        function toggleAccordion(contentId, iconId) {
+            const content = document.getElementById(contentId);
+            const icon = document.getElementById(iconId);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المحادثات المباشرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f9f9f9",
+                      "on-tertiary-container": "#c2d0f4",
+                      "surface-container-high": "#e8e8e8",
+                      "primary-fixed": "#a4eefc",
+                      "surface-variant": "#e2e2e2",
+                      "tertiary": "#34425f",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#4a6365",
+                      "tertiary-container": "#4b5978",
+                      "secondary-fixed-dim": "#b1cbce",
+                      "on-surface": "#1a1c1c",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#001f24",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#394764",
+                      "background": "#f9f9f9",
+                      "tertiary-fixed": "#d8e2ff",
+                      "primary-container": "#00636f",
+                      "secondary-fixed": "#cce8ea",
+                      "on-secondary-fixed-variant": "#324b4d",
+                      "on-surface-variant": "#3f484a",
+                      "on-primary-container": "#93dcea",
+                      "on-tertiary-fixed": "#0b1b36",
+                      "primary-fixed-dim": "#88d2df",
+                      "surface-dim": "#dadada",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#88d2df",
+                      "surface-container-highest": "#e2e2e2",
+                      "primary": "#004953",
+                      "on-primary-fixed-variant": "#004f58",
+                      "tertiary-fixed-dim": "#b8c6ea",
+                      "surface-container": "#eeeeee",
+                      "surface-container-low": "#f3f3f3",
+                      "outline-variant": "#bec8ca",
+                      "inverse-on-surface": "#f1f1f1",
+                      "surface-bright": "#f9f9f9",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#051f21",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#50696b",
+                      "inverse-surface": "#2f3131",
+                      "outline": "#6f797b",
+                      "secondary-container": "#cce8ea",
+                      "on-background": "#1a1c1c",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#0d6874"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "base": "8px",
+                      "lg": "24px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Cairo"
+                      ],
+                      "headline-lg": [
+                              "Cairo"
+                      ],
+                      "title-lg": [
+                              "Cairo"
+                      ],
+                      "headline-lg-mobile": [
+                              "Cairo"
+                      ],
+                      "headline-md": [
+                              "Cairo"
+                      ],
+                      "body-lg": [
+                              "Tajawal"
+                      ],
+                      "headline-sm": [
+                              "Cairo"
+                      ],
+                      "body-md": [
+                              "Tajawal"
+                      ],
+                      "label-lg": [
+                              "Tajawal"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "57px",
+                              {
+                                      "lineHeight": "64px",
+                                      "letterSpacing": "-0.25px",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-lg": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md md:hidden min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm flex items-center justify-between px-margin-mobile py-sm z-50">
+<div class="flex items-center gap-2">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-headline-md text-headline-md-mobile font-bold text-primary dark:text-primary-fixed-dim tracking-tight">حاجزلي</span>
+</div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-sm text-headline-sm hidden sm:block text-on-surface">المحادثات المباشرة</h1>
+<button class="hover:bg-surface-container-low transition-colors active:scale-95 duration-150 rounded-full overflow-hidden w-8 h-8 flex items-center justify-center bg-surface-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person">person</span>
+</button>
+</div>
+</header>
+<!-- Chat Canvas -->
+<main class="flex-1 flex flex-col pb-20">
+<!-- Chat Header -->
+<div class="bg-surface-container-lowest px-4 py-3 border-b border-surface-variant flex items-center justify-between shadow-sm z-10 sticky top-[60px]">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-surface" data-alt="A close up portrait of an arab man with a neat beard, wearing a traditional white thobe and red ghutra. The lighting is soft and professional, suggesting a bright clinical environment. The background is slightly blurred and clean white. The mood is calm and trustworthy. High quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcxmQnvxTzf5g-6tG5YBuKKIEA7L9g_etRe1HV4YXs_7xRuNaBgz86SBGocvHafoDCZTaRNCUs2bdlIyZSLWM-2KCxOT4K_Xl-V2mawQ9zHUeJkraIpLcAOJaNuZHe8gh22q1KuBr-4TKYew9j0e36NWpgxcByPPbKeGXxH8-tzjlzEJFUTC0m5iw9yBbJLCpMKMp4JaQtSNw5mqPnTLLz8rTWrqUISFk8Yj9pTtemEP4sqTfE3p26"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-surface"></span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">أحمد العتيبي</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">مريض - موعد قادم اليوم</p>
+</div>
+</div>
+<button class="text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-full font-label-lg text-label-lg flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="assignment_ind">assignment_ind</span>
+<span>الملف</span>
+</button>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4 bg-background">
+<!-- Date Divider -->
+<div class="flex justify-center my-2">
+<span class="bg-surface-variant text-on-surface-variant font-label-lg text-label-lg px-3 py-1 rounded-full text-xs">اليوم</span>
+</div>
+<!-- Message Received -->
+<div class="flex gap-2 max-w-[85%]">
+<img class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-auto" data-alt="A close up portrait of an arab man with a neat beard, wearing a traditional white thobe and red ghutra. The lighting is soft and professional, suggesting a bright clinical environment. The background is slightly blurred and clean white. The mood is calm and trustworthy. High quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9qDD1YfxJKzK80XtTySjIPC0HG-1frRoxCMM1sPXqb1lzU7CFJgxPaD_bYvq3-KAyNYJzj1ys9Mecu51-JcwwVLCL1o3tHTNnsFFK8OZlndcRWAerYsrVs6e804PlSRY4W-8fLAKn70p_VN4pi5c2yuPxO0vx01rjbADOXKJRWtrkFlAoLrKlrha-DIzh0U7lfHPrQZy0bCQXwsXBSn7Y5Jd9Tkb4zlRL5un2_D50JcyihLRQnA5P"/>
+<div class="flex flex-col gap-1">
+<div class="bg-surface-container-highest text-on-surface p-3 rounded-2xl rounded-br-sm shadow-sm">
+<p class="font-body-md text-body-md">السلام عليكم دكتور، عندي ألم خفيف مكان الخلع من أمس، هل هذا طبيعي؟</p>
+</div>
+<span class="text-xs text-on-surface-variant font-label-lg text-label-lg ms-1">10:42 ص</span>
+</div>
+</div>
+<!-- Message Sent -->
+<div class="flex gap-2 max-w-[85%] self-end ms-auto flex-row-reverse">
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary-container text-on-primary-container p-3 rounded-2xl rounded-bl-sm shadow-sm">
+<p class="font-body-md text-body-md">وعليكم السلام أخ أحمد. نعم، الألم الخفيف بعد الخلع بيوم يعتبر طبيعي جداً.</p>
+</div>
+</div>
+</div>
+<!-- Message Sent -->
+<div class="flex gap-2 max-w-[85%] self-end ms-auto flex-row-reverse">
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary-container text-on-primary-container p-3 rounded-2xl rounded-bl-sm shadow-sm">
+<p class="font-body-md text-body-md">استمر على المسكنات حسب الوصفة ومضمضة الماء الدافيء والملح. موعدنا اليوم الساعة 4 للمراجعة، صحيح؟</p>
+</div>
+<div class="flex items-center gap-1 me-1">
+<span class="text-xs text-on-surface-variant font-label-lg text-label-lg">10:45 ص</span>
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="done_all">done_all</span>
+</div>
+</div>
+</div>
+<!-- Message Received -->
+<div class="flex gap-2 max-w-[85%]">
+<img class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-auto" data-alt="A close up portrait of an arab man with a neat beard, wearing a traditional white thobe and red ghutra. The lighting is soft and professional, suggesting a bright clinical environment. The background is slightly blurred and clean white. The mood is calm and trustworthy. High quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALwBvstyeuaAslPoSLbvpJsyeYrd9U9R1cSTVUPkkO7LqJDkQzyPLUEFxz957-wOguxTp-ZR-yTOj0BZGQ1N0S1cnmOUnkpVus5qJ6oWxdpqtInfBXvfYeuan4C8lKFsZoF5OiwM3Dy9ahdpK3zuxT2QzdT85HU9Fe_zRjqA8f_BQdg-LcCpKzjB2Uqu3X_U_3w0Af4ZFEGopjZRxilILcbLQh5oM3xFJR5cjSNqUQG1ctXuzrbLfh"/>
+<div class="flex flex-col gap-1">
+<div class="bg-surface-container-highest text-on-surface p-3 rounded-2xl rounded-br-sm shadow-sm">
+<p class="font-body-md text-body-md">صحيح دكتور، إن شاء الله أكون موجود في الوقت.</p>
+</div>
+<span class="text-xs text-on-surface-variant font-label-lg text-label-lg ms-1">10:48 ص</span>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="bg-surface-container-lowest p-3 border-t border-surface-variant pb-safe z-10 sticky bottom-0">
+<div class="flex items-center gap-2 bg-surface-container rounded-full px-2 py-1 focus-within:ring-2 focus-within:ring-primary transition-shadow">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant py-2" dir="rtl" placeholder="اكتب رسالة..." type="text"/>
+<button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">الرئيسية</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-label-sm">المواعيد</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">المرضى</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">الإعدادات</span>
+</button>
+</nav>
+</body></html>

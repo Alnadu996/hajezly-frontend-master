@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>حجزلي - المواعيد</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary": "#4a6365",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0d6874",
+                        "tertiary": "#34425f",
+                        "outline-variant": "#bec8ca",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "on-tertiary-fixed-variant": "#394764",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "background": "#f9f9f9",
+                        "surface-container-low": "#f3f3f3",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-tertiary-fixed": "#0b1b36",
+                        "primary-container": "#00636f",
+                        "on-background": "#1a1c1c",
+                        "surface-dim": "#dadada",
+                        "on-secondary-container": "#50696b",
+                        "on-secondary-fixed": "#051f21",
+                        "secondary-fixed": "#cce8ea",
+                        "primary-fixed-dim": "#88d2df",
+                        "on-secondary-fixed-variant": "#324b4d",
+                        "secondary-container": "#cce8ea",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001f24",
+                        "on-surface-variant": "#3f484a",
+                        "surface-container": "#eeeeee",
+                        "primary": "#004953",
+                        "inverse-primary": "#88d2df",
+                        "on-tertiary-container": "#c2d0f4",
+                        "outline": "#6f797b",
+                        "tertiary-fixed-dim": "#b8c6ea",
+                        "tertiary-fixed": "#d8e2ff",
+                        "tertiary-container": "#4b5978",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b1cbce",
+                        "on-primary-container": "#93dcea",
+                        "primary-fixed": "#a4eefc",
+                        "on-surface": "#1a1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Cairo"],
+                        "label-lg": ["Tajawal"],
+                        "title-lg": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "body-md": ["Tajawal"],
+                        "headline-md": ["Cairo"],
+                        "headline-sm": ["Cairo"],
+                        "headline-lg": ["Cairo"],
+                        "headline-lg-mobile": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "800" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-cairo { font-family: 'Cairo', sans-serif; }
+        
+        /* Material Symbols Outlined base configuration */
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24;
+        }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom scrollbar for calendar */
+        .calendar-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .calendar-scroll::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-low');
+        }
+        .calendar-scroll::-webkit-scrollbar-thumb {
+            background-color: theme('colors.outline-variant');
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (The Blueprint) -->
+<nav class="docked fixed right-0 h-full w-[280px] shadow-sm bg-surface-container-lowest border-l border-outline-variant flex flex-col z-50">
+<!-- Brand / Header -->
+<div class="p-lg flex items-center gap-4 border-b border-surface-variant">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-title-lg">
+<span class="material-symbols-outlined" data-icon="dentistry">dentistry</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">حجزلي</h1>
+<p class="font-label-lg text-label-lg text-on-surface-variant">إدارة عيادة الأسنان</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="p-4">
+<button class="w-full bg-primary-container text-on-primary-container py-3 px-4 rounded-lg font-title-lg text-title-lg font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                موعد جديد
+            </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-2">
+<ul class="space-y-1 px-3">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                        لوحة القيادة
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-primary rounded-lg font-label-lg text-label-lg font-bold" href="#">
+<span class="material-symbols-outlined fill" data-icon="calendar_month" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                        المواعيد
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                        المرضى
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+                        التواصل الموحد
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                        التحليلات
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="app_registration">app_registration</span>
+                        تسجيل العيادة
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                        الإعدادات
+                    </a>
+</li>
+</ul>
+</div>
+<!-- Footer Links -->
+<div class="border-t border-surface-variant p-3 mt-auto">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                        المساعدة
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:bg-error-container hover:text-on-error-container transition-colors rounded-lg font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        تسجيل الخروج
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Layout Area (Canvas) -->
+<div class="flex-1 mr-[280px] flex flex-col min-h-screen relative">
+<!-- TopNavBar (The Blueprint) -->
+<header class="fixed top-0 left-0 right-[280px] h-16 flex items-center justify-between px-lg z-40 bg-surface shadow-sm border-b border-surface-variant">
+<!-- Navigation Links (Branches) -->
+<nav class="flex gap-6 h-full items-center">
+<a class="text-primary font-body-lg text-body-lg font-bold border-b-2 border-primary h-full flex items-center px-2" href="#">الرياض</a>
+<a class="text-on-surface-variant font-body-lg text-body-lg hover:text-primary transition-colors h-full flex items-center px-2" href="#">جدة</a>
+<a class="text-on-surface-variant font-body-lg text-body-lg hover:text-primary transition-colors h-full flex items-center px-2" href="#">الدمام</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="flex items-center gap-2 p-1 pl-3 bg-surface-container-low hover:bg-surface-container rounded-full transition-all border border-surface-variant ml-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center overflow-hidden">
+<img alt="صورة الطبيب الشخصية" class="w-full h-full object-cover" data-alt="A professional headshot of a Middle Eastern male dentist in his 40s, wearing clean teal medical scrubs. He has a neat beard and a warm, authoritative expression. The lighting is bright and clinical, emphasizing hygiene and trust. The background is a soft, out-of-focus modern dental clinic setting. High-quality corporate portrait style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8ZkVYq9MFlnVcpK_x3fussMxBVMGgxe4h8Luf7ou-5NRQAIPRRxc_rBa3pfNocEFxBcKi02wWOCRSBVNGmezzTsjtzNNDGO-bR87vy2SiraYcLqyYXbC5KQX2dAwiZpXKhKuBko7WAQqAy1XuQDTXYGODDICacL60mV6v6op1LpjdaPsZnTkDwtRrN8sKZzXw3Zx1Od6X6ay2Nc-mo1PQ4fnkwAh22PSrr1Et-h6tapPuwV4r-cQ9"/>
+</div>
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">د. أحمد</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area: Appointments Calendar -->
+<main class="mt-16 p-lg flex-1 overflow-x-hidden flex flex-col bg-surface-container-lowest">
+<!-- Calendar Header/Toolbar -->
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-background mb-1">جدول المواعيد</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">الرياض - فرع العليا | أكتوبر ٢٠٢٣</p>
+</div>
+<div class="flex items-center gap-4">
+<!-- View Switcher -->
+<div class="flex bg-surface-container-low p-1 rounded-lg border border-surface-variant shadow-sm">
+<button class="px-4 py-1.5 text-on-surface-variant font-label-lg text-label-lg rounded-md hover:bg-surface-variant transition-colors">يوم</button>
+<button class="px-4 py-1.5 bg-white text-primary font-label-lg text-label-lg font-bold rounded-md shadow-sm">أسبوع</button>
+<button class="px-4 py-1.5 text-on-surface-variant font-label-lg text-label-lg rounded-md hover:bg-surface-variant transition-colors">شهر</button>
+</div>
+<!-- Date Navigation -->
+<div class="flex items-center gap-2 bg-surface-container-low rounded-lg border border-surface-variant p-1 shadow-sm">
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<span class="font-title-lg text-title-lg font-bold text-on-surface px-4 min-w-[140px] text-center">١٥ - ٢١ أكتوبر</span>
+<button class="p-1.5 hover:bg-surface-variant rounded-md text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+<button class="px-4 py-2 border border-outline text-primary font-label-lg text-label-lg font-bold rounded-lg hover:bg-surface-container-low transition-colors">
+                        اليوم
+                    </button>
+</div>
+</div>
+<!-- Calendar Grid Container -->
+<div class="flex-1 bg-white rounded-xl border border-surface-variant shadow-sm flex flex-col overflow-hidden relative">
+<!-- Week Days Header -->
+<div class="grid grid-cols-[80px_repeat(7,1fr)] border-b border-surface-variant bg-surface-container-lowest sticky top-0 z-10">
+<div class="p-3 border-l border-surface-variant text-center flex items-center justify-center text-on-surface-variant font-label-lg text-label-lg">التوقيت</div>
+<div class="p-3 border-l border-surface-variant text-center">
+<div class="font-body-md text-body-md text-on-surface-variant">الأحد</div>
+<div class="font-title-lg text-title-lg font-bold text-on-surface mt-1">١٥</div>
+</div>
+<div class="p-3 border-l border-surface-variant text-center">
+<div class="font-body-md text-body-md text-on-surface-variant">الإثنين</div>
+<div class="font-title-lg text-title-lg font-bold text-on-surface mt-1">١٦</div>
+</div>
+<div class="p-3 border-l border-surface-variant text-center bg-primary-fixed/30 relative">
+<!-- Current Day Indicator -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<div class="font-body-md text-body-md text-primary font-bold">الثلاثاء</div>
+<div class="font-title-lg text-title-lg font-bold text-primary mt-1">١٧</div>
+</div>
+<div class="p-3 border-l border-surface-variant text-center">
+<div class="font-body-md text-body-md text-on-surface-variant">الأربعاء</div>
+<div class="font-title-lg text-title-lg font-bold text-on-surface mt-1">١٨</div>
+</div>
+<div class="p-3 border-l border-surface-variant text-center">
+<div class="font-body-md text-body-md text-on-surface-variant">الخميس</div>
+<div class="font-title-lg text-title-lg font-bold text-on-surface mt-1">١٩</div>
+</div>
+<div class="p-3 border-l border-surface-variant text-center bg-surface-container-low opacity-60">
+<div class="font-body-md text-body-md text-on-surface-variant">الجمعة</div>
+<div class="font-title-lg text-title-lg font-bold text-on-surface mt-1">٢٠</div>
+</div>
+<div class="p-3 text-center">
+<div class="font-body-md text-body-md text-on-surface-variant">السبت</div>
+<div class="font-title-lg text-title-lg font-bold text-on-surface mt-1">٢١</div>
+</div>
+</div>
+<!-- Calendar Time Grid (Scrollable) -->
+<div class="flex-1 overflow-y-auto calendar-scroll relative">
+<!-- Current Time Line (e.g. 10:30 AM) -->
+<div class="absolute top-[350px] left-0 right-0 z-20 flex items-center pointer-events-none">
+<div class="w-[80px] text-error font-label-lg text-label-lg font-bold text-center relative -top-3">١٠:٣٠</div>
+<div class="flex-1 h-px bg-error relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-error"></div>
+</div>
+</div>
+<!-- Time Slots Generation (8 AM to 5 PM) -->
+<div class="grid grid-cols-[80px_repeat(7,1fr)] min-h-[800px] relative">
+<!-- Time Column -->
+<div class="flex flex-col border-l border-surface-variant bg-surface-container-lowest sticky right-0 z-10 text-on-surface-variant font-label-lg text-label-lg">
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">٠٨:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">٠٩:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٠:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١١:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٢:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٣:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٤:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٥:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٦:٠٠</div>
+<div class="h-20 border-b border-surface-variant flex items-start justify-center pt-2">١٧:٠٠</div>
+</div>
+<!-- Days Columns (Grid Background Lines) -->
+<!-- Sunday -->
+<div class="relative border-l border-surface-variant">
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50 bg-surface-container-low/30"></div> <!-- Lunch hint -->
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+</div>
+<!-- Monday -->
+<div class="relative border-l border-surface-variant">
+<!-- Slot: Confirmed (Green/Primary tint) -->
+<div class="absolute top-[20px] w-[95%] right-[2.5%] h-[60px] bg-secondary-fixed rounded-md border-r-4 border-primary p-2 shadow-sm cursor-pointer hover:shadow-md transition-shadow z-10 group">
+<div class="font-label-lg text-label-lg font-bold text-on-secondary-fixed mb-0.5 truncate">سارة محمد</div>
+<div class="font-body-md text-body-md text-on-secondary-fixed-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="cleaning_services">cleaning_services</span> تنظيف أسنان
+                                </div>
+</div>
+<!-- Grid lines -->
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<!-- Slot: Pending (Amber/Surface tint) -->
+<div class="absolute top-[180px] w-[95%] right-[2.5%] h-[100px] bg-[#fff8e1] rounded-md border-r-4 border-[#ffb300] p-2 shadow-sm cursor-pointer hover:shadow-md transition-shadow z-10 group">
+<div class="font-label-lg text-label-lg font-bold text-[#b27d00] mb-0.5 truncate">خالد العتيبي</div>
+<div class="font-body-md text-body-md text-[#b27d00]/80 flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span> قيد التأكيد
+                                </div>
+<div class="font-body-md text-body-md text-[#b27d00]/80 truncate">استشارة تقويم</div>
+</div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50 bg-surface-container-low/30"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+</div>
+<!-- Tuesday (Current Day) -->
+<div class="relative border-l border-surface-variant bg-primary-fixed/5">
+<div class="h-20 border-b border-primary/10"></div>
+<div class="h-20 border-b border-primary/10"></div>
+<!-- Slot: Emergency/Cancelled (Red) -->
+<div class="absolute top-[200px] w-[95%] right-[2.5%] h-[80px] bg-error-container rounded-md border-r-4 border-error p-2 shadow-sm cursor-pointer hover:shadow-md transition-shadow z-10 group">
+<div class="font-label-lg text-label-lg font-bold text-on-error-container mb-0.5 truncate">فهد الدوسري</div>
+<div class="font-body-md text-body-md text-on-error-container/80 flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="emergency">emergency</span> حالة طارئة
+                                </div>
+<div class="font-body-md text-body-md text-on-error-container/80 truncate">ألم شديد - عصب</div>
+</div>
+<div class="h-20 border-b border-primary/10"></div>
+<div class="h-20 border-b border-primary/10"></div>
+<div class="h-20 border-b border-primary/10"></div>
+<!-- Blocked Slot (Lunch) -->
+<div class="absolute top-[400px] w-full right-0 h-[80px] bg-surface-variant/50 border-y border-surface flex items-center justify-center z-0">
+<span class="font-body-lg text-body-lg text-on-surface-variant/70 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span> استراحة غداء
+                                </span>
+</div>
+<div class="h-20 border-b border-primary/10"></div>
+<!-- Slot: Standard Primary -->
+<div class="absolute top-[500px] w-[95%] right-[2.5%] h-[120px] bg-primary-fixed rounded-md border-r-4 border-primary p-2 shadow-sm cursor-pointer hover:shadow-md transition-shadow z-10 group">
+<div class="font-label-lg text-label-lg font-bold text-on-primary-fixed mb-0.5 truncate">نورة عبدالله</div>
+<div class="font-body-md text-body-md text-on-primary-fixed-variant flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="health_and_safety">health_and_safety</span> مؤكد
+                                </div>
+<div class="font-body-md text-body-md text-on-primary-fixed-variant truncate mb-1">تركيب حشوة تجميلية</div>
+<div class="flex -space-x-2 -space-x-reverse mt-2">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-primary border border-white relative z-20">ع١</div>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-primary border border-white relative z-10">ع٢</div>
+</div>
+</div>
+<div class="h-20 border-b border-primary/10"></div>
+<div class="h-20 border-b border-primary/10"></div>
+<div class="h-20 border-b border-primary/10"></div>
+</div>
+<!-- Wednesday -->
+<div class="relative border-l border-surface-variant">
+<!-- Grid lines only for brevity, repeat structure as above -->
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50 bg-surface-container-low/30"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+</div>
+<!-- Thursday -->
+<div class="relative border-l border-surface-variant">
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50 bg-surface-container-low/30"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+</div>
+<!-- Friday (Weekend/Closed) -->
+<div class="relative border-l border-surface-variant bg-surface-container-low/60 pattern-diagonal-lines-sm text-surface-variant">
+<div class="absolute inset-0 flex items-center justify-center opacity-50">
+<span class="font-headline-lg text-headline-lg font-bold text-outline-variant -rotate-90">عطلة نهاية الأسبوع</span>
+</div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+</div>
+<!-- Saturday -->
+<div class="relative">
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50 bg-surface-container-low/30"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+<div class="h-20 border-b border-surface-variant/50"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Quick Add Button (Mobile mostly, but useful here too) -->
+<button class="fixed bottom-lg left-lg w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-container hover:text-primary-fixed-dim transition-transform hover:scale-105 active:scale-95 z-40 hidden md:flex">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</main>
+</div>
+</body></html>

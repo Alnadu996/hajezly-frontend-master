@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>تسجيل عيادة جديدة</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#ebf1ff",
+                      "primary-fixed-dim": "#7ad4e3",
+                      "on-tertiary-container": "#f8f9fa",
+                      "on-surface": "#121c2a",
+                      "surface-tint": "#006874",
+                      "surface-container-highest": "#d9e3f7",
+                      "primary-fixed": "#99f0ff",
+                      "tertiary-container": "#717374",
+                      "secondary-fixed-dim": "#bbc9ca",
+                      "surface": "#f9f9ff",
+                      "surface-container-low": "#eff3ff",
+                      "background": "#f9f9ff",
+                      "on-primary-fixed-variant": "#004f58",
+                      "primary": "#00636f",
+                      "on-background": "#121c2a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#3e494b",
+                      "secondary-fixed": "#d7e5e6",
+                      "surface-container-high": "#dee9fd",
+                      "tertiary": "#585a5b",
+                      "secondary-container": "#d7e5e6",
+                      "on-secondary-container": "#5a6768",
+                      "inverse-primary": "#7ad4e3",
+                      "surface-container": "#e6eeff",
+                      "surface-dim": "#d0daef",
+                      "primary-container": "#0a7e8c",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#bdc8cb",
+                      "tertiary-fixed": "#e1e3e4",
+                      "on-tertiary-fixed": "#191c1d",
+                      "inverse-surface": "#273140",
+                      "outline": "#6e797b",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#c5c7c8",
+                      "on-primary-fixed": "#001f24",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#454748",
+                      "surface-variant": "#d9e3f7",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#546162",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-container": "#ecfcff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#111e1f",
+                      "on-secondary-fixed-variant": "#3c494a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin": "24px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "gutter": "24px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Cairo"
+                      ],
+                      "display-lg": [
+                              "Cairo"
+                      ],
+                      "headline-lg-mobile": [
+                              "Cairo"
+                      ],
+                      "label-md": [
+                              "Tajawal"
+                      ],
+                      "body-lg": [
+                              "Tajawal"
+                      ],
+                      "label-sm": [
+                              "Tajawal"
+                      ],
+                      "headline-md": [
+                              "Cairo"
+                      ],
+                      "body-md": [
+                              "Tajawal"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface h-screen w-screen overflow-x-hidden md:hidden">
+<div class="flex flex-col min-h-screen">
+<!-- Header / Nav (Linear Intent -> No Shell, just a back button) -->
+<div class="px-margin py-md flex items-center">
+<button class="text-primary-container p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<span class="font-label-md text-label-md text-primary-container mr-2">العودة لتسجيل الدخول</span>
+</div>
+<div class="flex-grow flex flex-col px-margin pb-xl pt-lg">
+<div class="flex flex-col items-center mb-xl">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center p-2 mb-md border border-outline-variant">
+<img alt="حاجزلي Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHC9ziskF--UDuS3Bf0sCE2u3SzWWlhWFKUqz2F5RiuNVe4gbLus8Vs_qI7-npBM8sPKisBafDD_kJNft5moksy9jgsFswls2VTpAsceHe73eYSMN2ZBfQ1PaJRkU-ssfcDQWiTtiOVOjDbxpXaJZv3nPhG0s7QrAg7896gpClvnfyLc3t0Q5B-BrWnm8FiBjdxIecIaCMAERXDIoYcliWx3ME9CyZQH0UMDNRxSU6GKzjJ3GNuPM0xqsBHcSupHi4lw"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">تسجيل عيادة جديدة</h1>
+<p class="font-body-md text-body-md text-on-surface-variant text-center max-w-[280px]">قم بإدخال بيانات العيادة للبدء في استخدام منصة حاجزلي.</p>
+</div>
+<form class="flex flex-col gap-lg flex-grow">
+<!-- Section 1: Clinic Details -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-surface-container-highest">
+<h2 class="font-label-md text-label-md text-primary-container mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="apartment">apartment</span>
+                        بيانات العيادة
+                    </h2>
+<div class="space-y-md">
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant text-right">اسم العيادة</label>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-secondary-container transition-all" placeholder="مثال: عيادة الأمل لطب الأسنان" type="text"/>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant text-right">المدينة</label>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 text-on-surface appearance-none focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-secondary-container transition-all">
+<option disabled="" selected="" value="">اختر المدينة</option>
+<option value="riyadh">الرياض</option>
+<option value="jeddah">جدة</option>
+<option value="dammam">الدمام</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Admin Details -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-surface-container-highest">
+<h2 class="font-label-md text-label-md text-primary-container mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_outline">person_outline</span>
+                        بيانات مسؤول النظام
+                    </h2>
+<div class="space-y-md">
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant text-right">اسم المسؤول</label>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-secondary-container transition-all" placeholder="الاسم الكامل" type="text"/>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant text-right">رقم الجوال</label>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 text-on-surface text-right focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-secondary-container transition-all" dir="ltr" placeholder="05x xxx xxxx" type="tel"/>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant text-right">البريد الإلكتروني</label>
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 text-on-surface text-right focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-secondary-container transition-all" dir="ltr" placeholder="admin@clinic.com" type="email"/>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-auto pt-lg">
+<button class="w-full h-14 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform" type="button">
+                        تسجيل العيادة
+                        <span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</button>
+<p class="text-center mt-md font-label-sm text-label-sm text-on-surface-variant">
+                        بالتسجيل، أنت توافق على <a class="text-primary-container underline decoration-primary-container/30 underline-offset-4" href="#">الشروط والأحكام</a>
+</p>
+</div>
+</form>
+</div>
+</div>
+</body></html>

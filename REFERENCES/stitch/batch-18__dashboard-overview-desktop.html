@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>حجزلي - لوحة القيادة</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#051f21",
+                        "primary": "#0066ff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed-dim": "#b1cbce",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#001945",
+                        "secondary-fixed": "#cce8ea",
+                        "tertiary-fixed-dim": "#b8c6ea",
+                        "surface-container-highest": "#e3e4e9",
+                        "on-primary-fixed": "#001f24",
+                        "on-secondary-container": "#151b2c",
+                        "outline": "#6f797b",
+                        "secondary": "#585e71",
+                        "surface-dim": "#dadadc",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-fixed": "#0b1b36",
+                        "primary-fixed-dim": "#88d2df",
+                        "surface-tint": "#0d6874",
+                        "surface-variant": "#e2e2e2",
+                        "primary-container": "#d9e2ff",
+                        "background": "#f9f9f9",
+                        "surface-container-low": "#f3f3f6",
+                        "on-secondary-fixed-variant": "#324b4d",
+                        "on-surface": "#1a1c1c",
+                        "surface-bright": "#f9f9fc",
+                        "surface": "#f9f9fc",
+                        "tertiary-fixed": "#d8e2ff",
+                        "secondary-container": "#dce2f9",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#4b5978",
+                        "surface-container": "#eff0f3",
+                        "surface-container-lowest": "#FFFFFF",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#a4eefc",
+                        "on-surface-variant": "#3f484a",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#34425f",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#394764",
+                        "inverse-primary": "#88d2df",
+                        "surface-container-high": "#e9eaee",
+                        "outline-variant": "#bec8ca",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#c2d0f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Cairo", "sans-serif"],
+                        "headline-md": ["Cairo", "sans-serif"],
+                        "label-lg": ["Tajawal", "sans-serif"],
+                        "body-md": ["Tajawal", "sans-serif"],
+                        "headline-sm": ["Cairo", "sans-serif"],
+                        "display-lg": ["Cairo", "sans-serif"],
+                        "body-lg": ["Tajawal", "sans-serif"],
+                        "title-lg": ["Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "800" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Tajawal', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .cairo-font { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-body-md text-body-md overflow-x-hidden flex">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed right-0 top-0 bg-surface-container dark:bg-surface-container-high shadow-sm z-50 flex flex-col p-4 gap-2 border-l border-outline-variant">
+<div class="flex items-center gap-4 mb-8 px-4 mt-4 cairo-font">
+<img alt="شعار عيادة حجزلي" class="w-10 h-10 object-contain rounded-full bg-white shadow-sm" data-alt="A clean, modern medical clinic logo featuring an abstract tooth icon in a geometric style, primarily using deep teal and white colors, evoking professionalism, hygiene, and advanced dental care, set against a sterile, high-key light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgW_0GyZ3hl74I7qI_1ENLJ69WghJjx2v3mmVugstPxbLVwufvo4FbNmGFGz9oo7ukupwrBvHNhMBE8zwtIUsyQ_jCJDxviEq0ZTEaPnXXc9z_CdpT4VaVL8ZVgE07MUvOLLn9sP4DroU06yRMBUnRtb37xqYfInHYROp-X9gfoZr-HYefQzcdKkqlD7mRX2ozeax0maqI04o_YUqua3zd_1s2ZDPYDIjdc6g4BUjasZKCPW4UMBg0"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed m-0 leading-tight">حجزلي</h1>
+<p class="text-on-surface-variant text-xs mt-1 font-body-md">إدارة العيادة الذكية</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 font-label-lg text-label-lg">
+<!-- Active Tab: لوحة القيادة -->
+<a class="flex flex-row-reverse items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-full scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>لوحة القيادة</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>المواعيد</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>المرضى</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span>المحادثات</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>التحليلات</span>
+</a>
+<div class="mt-auto">
+<a class="flex flex-row-reverse items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>الإعدادات</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 mr-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-64 h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant z-40 flex flex-row-reverse justify-between items-center px-gutter w-full shadow-sm cairo-font">
+<div class="font-headline-md text-headline-md font-black text-primary dark:text-primary-fixed flex items-center">
+                نظرة عامة
+            </div>
+<div class="flex items-center gap-6">
+<!-- Search bar on right logic (RTL means it's visually left of the title) -->
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border border-outline-variant rounded-full px-4 py-2 pr-10 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary w-64 font-body-md" placeholder="بحث عن مريض..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none">search</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="صورة الطبيب الشخصية" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a middle-eastern male dentist wearing a clean white lab coat and a subtle smile, standing in a bright, modern, high-tech dental clinic setting with soft, diffused white lighting. The image conveys trust, expertise, and clinical cleanliness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbOgCrwEhM5wb6zSItpoolBNxEJT57yeayGH4htkeEj_7RVzaAAK8QiE0zALowF3Vq_5nFDzCmd7CVxURGt5Cb6WaelyC_TXh98Aq4EtHe9wm0OwUqAdEv3nmMwvcySH8Plf4GntPA9r3S9JtnHiwGpyR1JjHe4UvRMuUBp13NimZrkMJa1O-OWprclULfiI3zBwF6IGJ7XugmZcY9iWjWm5zCp-fJq5otSg4WYHac9HAbfJRO7_cy"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="mt-16 p-margin-desktop bg-background flex-1">
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-2 cairo-font">صباح الخير، د. أحمد</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">إليك ملخص سريع لأداء العيادة اليوم.</p>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-6">
+<!-- KPI: Revenue -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/10 rounded-full blur-2xl group-hover:bg-primary-container/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="text-on-surface-variant font-label-lg text-label-lg mb-1">الإيرادات اليوم</p>
+<h3 class="font-headline-md text-headline-md text-on-background cairo-font">15,400 <span class="text-body-md font-body-md text-on-surface-variant">ر.س</span></h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-green-700 font-body-md relative z-10">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12% عن الأمس</span>
+</div>
+</div>
+<!-- KPI: Bookings -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-container/10 rounded-full blur-2xl group-hover:bg-tertiary-container/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="text-on-surface-variant font-label-lg text-label-lg mb-1">مواعيد اليوم</p>
+<h3 class="font-headline-md text-headline-md text-on-background cairo-font">24 <span class="text-body-md font-body-md text-on-surface-variant">موعد</span></h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant font-body-md relative z-10">
+<span>8 متبقية</span>
+<div class="flex-1 bg-surface-variant h-1.5 rounded-full overflow-hidden ml-4">
+<div class="bg-primary-container w-2/3 h-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- KPI: Inquiries -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error-container/20 rounded-full blur-2xl group-hover:bg-error-container/30 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="text-on-surface-variant font-label-lg text-label-lg mb-1">استفسارات معلقة</p>
+<h3 class="font-headline-md text-headline-md text-on-background cairo-font">12 <span class="text-body-md font-body-md text-on-surface-variant">رسالة</span></h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container relative">
+<span class="material-symbols-outlined">forum</span>
+<span class="absolute top-0 right-0 w-3 h-3 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-error font-body-md relative z-10">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>تتطلب استجابة سريعة</span>
+</div>
+</div>
+<!-- Chart Area -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg text-on-background cairo-font">جدول المواعيد السريع</h3>
+<button class="text-primary font-label-lg text-label-lg hover:underline decoration-2 underline-offset-4">عرض الجدول الكامل</button>
+</div>
+<div class="relative h-64 w-full flex items-end gap-2 pb-6 px-4">
+<!-- Placeholder Chart bars -->
+<div class="flex-1 bg-surface-variant rounded-t-sm h-1/4 relative group hover:bg-primary-container/40 transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">09:00</span>
+</div>
+<div class="flex-1 bg-primary-container rounded-t-sm h-3/4 relative group hover:bg-primary transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">10:00</span>
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">4 مرضى</div>
+</div>
+<div class="flex-1 bg-surface-variant rounded-t-sm h-2/4 relative group hover:bg-primary-container/40 transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">11:00</span>
+</div>
+<div class="flex-1 bg-secondary-container rounded-t-sm h-full relative group hover:bg-secondary-fixed transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">12:00</span>
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">مزدحم جداً</div>
+</div>
+<div class="flex-1 bg-surface-variant rounded-t-sm h-1/3 relative group hover:bg-primary-container/40 transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">13:00</span>
+</div>
+<div class="flex-1 bg-surface-variant rounded-t-sm h-1/2 relative group hover:bg-primary-container/40 transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">14:00</span>
+</div>
+<div class="flex-1 bg-primary-container/60 rounded-t-sm h-2/3 relative group hover:bg-primary transition-colors">
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-on-surface-variant">15:00</span>
+</div>
+</div>
+</div>
+<!-- Activity Feed -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm flex flex-col">
+<h3 class="font-title-lg text-title-lg text-on-background mb-6 cairo-font">أحدث النشاطات</h3>
+<div class="flex-1 flex flex-col gap-4 overflow-y-auto pr-2" style="max-height: 300px;">
+<!-- Activity Item 1 -->
+<div class="flex gap-4 items-start relative pb-4">
+<div class="absolute right-[19px] top-8 bottom-0 w-0.5 bg-outline-variant/30"></div>
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex-shrink-0 flex items-center justify-center text-primary-container z-10 outline outline-4 outline-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">person_add</span>
+</div>
+<div>
+<p class="text-on-background font-body-md"><span class="font-bold">حجز جديد</span> من أحمد عبدالله</p>
+<p class="text-xs text-on-surface-variant mt-1">قبل 10 دقائق • تنظيف أسنان</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex gap-4 items-start relative pb-4">
+<div class="absolute right-[19px] top-8 bottom-0 w-0.5 bg-outline-variant/30"></div>
+<div class="w-10 h-10 rounded-full bg-green-100 flex-shrink-0 flex items-center justify-center text-green-700 z-10 outline outline-4 outline-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">price_check</span>
+</div>
+<div>
+<p class="text-on-background font-body-md"><span class="font-bold">تم استلام دفعة</span> من خالد محمد</p>
+<p class="text-xs text-on-surface-variant mt-1">قبل 45 دقيقة • 850 ر.س</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex gap-4 items-start relative pb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary-container z-10 outline outline-4 outline-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+</div>
+<div>
+<p class="text-on-background font-body-md"><span class="font-bold">استفسار</span> من سارة</p>
+<p class="text-xs text-on-surface-variant mt-1">قبل 1 ساعة • تبييض ليزر</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2 border border-outline rounded-lg text-primary font-label-lg hover:bg-surface-variant transition-colors cairo-font">
+                        عرض السجل بالكامل
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
+2
